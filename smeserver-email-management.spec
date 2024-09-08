@@ -6,7 +6,7 @@ Summary: modify and monitor maildelivery for all users
 %define name smeserver-email-management
 Name: %{name}
 %define version 1.3
-%define release 6
+%define release 7
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -17,11 +17,11 @@ Source: %{name}-%{version}.tar.xz
 BuildArchitectures: noarch
 BuildRoot: /var/tmp/%{name}-%{version}
 Provides: dungog-email = %{version}-%{release} 
-Requires: e-smith-release >= 9.0,
+Requires: smeserver-release >= 9.0,
 Requires: smeserver-vacation
 Requires: smeserver-mailsorting
 #Requires:  smeserver-userpanel, userpanel causes endless problems
-BuildRequires: e-smith-devtools >= 1.13.1-03
+BuildRequires: smeserver-devtools >= 1.13.1-03
 AutoReqProv: no
 
 %description
@@ -62,6 +62,9 @@ echo "%doc COPYING"  >> %{name}-%{version}-filelist
 %defattr(-,root,root)
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 1.3-7.sme
+- Fix e-smith references in smeserver-email-management [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 1.3-6.sme
 - Roll up patches and move to git repo [SME: 12338]
 
