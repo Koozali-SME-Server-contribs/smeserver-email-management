@@ -6,7 +6,7 @@ Summary: modify and monitor maildelivery for all users
 %define name smeserver-email-management
 Name: %{name}
 %define version 1.3
-%define release 9
+%define release 10
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -62,6 +62,10 @@ echo "%doc COPYING"  >> %{name}-%{version}-filelist
 %defattr(-,root,root)
 
 %changelog
+* Tue Nov 17 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.3-10.sme
+- move usage form qmail to postfix [SME: 13836]
+  MaxMessageSize FilterType DoubleBounceTo
+
 * Thu Oct 09 2025 Brian Read <brianr@koozali.org> 1.3-9.sme
 - Apply change from startform to start_form and endform to end_form to CGI panels [SME: 12783]
 - edit .gitignore to include .xz, delete tarball on git [SME: 12783]

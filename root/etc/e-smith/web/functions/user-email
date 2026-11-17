@@ -228,7 +228,7 @@ sub showInitial ($$)
 
     print $q->h4 ('Global.');
 
-    my $FilterType = db_get_prop(\%conf, 'qmail', "FilterType") || '';
+    my $FilterType = db_get_prop(\%conf, 'postfix', "FilterType") || '';
     if ($FilterType eq 'maildrop')
     {
       print $q->p (esmith::cgi::genSmallRedCell ($q, 'Mail is being Sorted with Maildrop.'));
@@ -734,7 +734,7 @@ sub showGlobalEnable ($$)
                       Note, procmail and maildrop will deliver mail according to
                       the local, forward or both settings after any sorting');
 
-        my $FilterType = db_get_prop(\%conf, 'qmail', "FilterType") || '';
+        my $FilterType = db_get_prop(\%conf, 'posfix', "FilterType") || '';
         print $q->p ("Global Email Delivery",
                      $q->popup_menu (-name    => 'FilterType',
                        -values  => ['default', 'procmail', 'maildrop'],
@@ -879,7 +879,7 @@ sub showGlobalEnable ($$)
     print $q->p ("Double Bounces:",
                  $q->popup_menu (-name    => 'DoubleBounceTo',
                    -values  => ['postmaster','devnull'],
-                   -default => db_get_prop(\%conf, 'qmail', "DoubleBounceTo")));
+                   -default => db_get_prop(\%conf, 'postfix', "DoubleBounceTo")));
 
     print $q->p ("Archive Email:",
                  $q->popup_menu (-name => 'BccMode',
@@ -909,7 +909,7 @@ sub showGlobalEnable ($$)
     print $q->p (esmith::cgi::genNameValueRow ($q,
                           "Max size for attachment, in bytes",
                           "MaxMessageSize",
-                          db_get_prop(\%conf, 'qmail', "MaxMessageSize")));
+                          db_get_prop(\%conf, 'postfix', "MaxMessageSize")));
 
     print $q->p (esmith::cgi::genNameValueRow ($q,
                           "Max size that is virus scanned, in bytes",
@@ -1050,9 +1050,9 @@ sub performGlobalSave ($)
     my $GlobalForward   = $q->param ('GlobalForward')  || '';
 
     if (($FilterType eq 'procmail') || ($FilterType eq 'maildrop'))
-    { db_set_prop(\%conf, 'qmail', 'FilterType', $FilterType);  }
+    { db_set_prop(\%conf, 'postfix', 'FilterType', $FilterType);  }
     else
-    { db_delete_prop(\%conf, 'qmail', 'FilterType'); }
+    { db_delete_prop(\%conf, 'postfix', 'FilterType'); }
 
     if ($GlobalForward eq 'enabled')
     { db_set_prop(\%conf, 'zarafa-server', 'GlobalForward', 'enabled');  }
@@ -1077,11 +1077,11 @@ sub performGlobalSave ($)
       db_set_prop(\%conf, 'qpsmtpd', 'BccMode', $BccMode);  }
 
     if ($DoubleBounceTo eq 'devnull')
-    { db_set_prop(\%conf, 'qmail', 'DoubleBounceTo', $DoubleBounceTo);  }
+    { db_set_prop(\%conf, 'postfix', 'DoubleBounceTo', $DoubleBounceTo);  }
     else
-    { db_delete_prop(\%conf, 'qmail', 'DoubleBounceTo');  }
+    { db_delete_prop(\%conf, 'postfix', 'DoubleBounceTo');  }
 
-    db_set_prop(\%conf, 'qmail', 'MaxMessageSize', $MaxMessageSize);
+    db_set_prop(\%conf, 'postfixl', 'MaxMessageSize', $MaxMessageSize);
     db_set_prop(\%conf, 'qpsmtpd', 'MaxScannerSize', $MaxScannerSize);
     db_set_prop(\%conf, 'qpsmtpd', 'DNSBL', $DNSBL);
     db_set_prop(\%conf, 'qpsmtpd', 'RHSBL', $RHSBL);
@@ -1101,7 +1101,7 @@ sub performGlobalSave ($)
 sub showEnableProc ($$$)
 {
     my ($q, $msg, $acctName) = @_;
-    my $FilterType = db_get_prop(\%conf, 'qmail', "FilterType") || '';
+    my $FilterType = db_get_prop(\%conf, 'postfix', "FilterType") || '';
 
     if ($msg eq '')
     {
